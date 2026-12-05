@@ -563,7 +563,7 @@ header.open .menu-tg .l3{transform:translateY(-5px) rotate(-45deg)}
 @media(max-width:560px){.rare-grid{grid-template-columns:minmax(0,1fr)}.rare .dr{max-width:300px;margin-inline:auto}}
 @media(prefers-reduced-motion:reduce){.rare:hover,.tcard:hover{translate:none}}
 </style>
-</head><body>
+<link rel="stylesheet" href="shell.css"></head><body>
 <a class="skip" href="#top">Skip to content</a>
 <header><div class="wrap"><nav>
   <a class="brand" href="./">Jay <b>Beatty</b></a>
@@ -592,7 +592,7 @@ header.open .menu-tg .l3{transform:translateY(-5px) rotate(-45deg)}
       </svg>
       <p>An employer benefits program built on a Section 125 cafeteria plan. Employees get added health and wellness benefits; employers see a reduction in payroll tax on participating employees. Designed by ERISA counsel, with an independent opinion letter, a CBIZ actuarial review, a SOC 1 report and audit protection on file. Partners get a CPE course delivered with ERISA counsel, a pitch deck and employer presentations they can run themselves.</p>
       <p class="note">Results depend on the employer's payroll and participation. I share the compliance file first and let you or your CPA judge it.</p>
-      <a class="more" href="section-125.html">How the program works →</a>
+      <a class="more" href="section-125.html">How the program works</a>
     </div>
     <div class="prog">
       <div class="who">NQP Consulting · for companies with high-earning 1099 producers</div>
@@ -600,7 +600,7 @@ header.open .menu-tg .l3{transform:translateY(-5px) rotate(-45deg)}
       <svg id="vest" viewBox="0 0 320 150" role="img" aria-label="Illustrative vesting schedule: deferred balance vests in steps over several years"></svg>
       <p>Executive benefit plans for firms whose top producers are independent contractors and locked out of standard retirement vehicles. A vesting deferred structure that helps attract and keep producers, and that a competitor can't copy the way they copy a split.</p>
       <p class="note">Common fits: real estate brokerages, insurance agencies, physician groups. The ERISA attorney models the plan; I run the first conversation. Schedule above is illustrative only.</p>
-      <a class="more" href="deferred-comp.html">How the plan works →</a>
+      <a class="more" href="deferred-comp.html">How the plan works</a>
     </div>
     <div class="prog">
       <div class="who">Advantify · for independent hospital-based physician groups</div>
@@ -620,7 +620,7 @@ header.open .menu-tg .l3{transform:translateY(-5px) rotate(-45deg)}
       </svg>
       <p>An automated service that takes out-of-network claims through the federal IDR process so physician-owned radiology, anesthesia, emergency and pathology groups collect what they're owed. Paid as a percentage of what's recovered, so the group carries no upfront cost.</p>
       <p class="note">No group is promised a specific recovery. We look at your claim mix first. Offered with Advantify.</p>
-      <a class="more" href="no-surprises-act.html">Who it's for and how it works →</a>
+      <a class="more" href="no-surprises-act.html">Who it's for and how it works</a>
     </div>
   </div>
 </section></div>
@@ -741,7 +741,7 @@ const ROAD={
  people:[
   {s:2005,e:2010,a:1,b:10,l:'10 reps',d:'Managed junior reps while carrying a territory; the surgical team grew to 10'},
   {s:2010,e:2013,net:true,l:'distributors',d:'Ran the West through independent distributors rather than direct reports; hired the #1 distributor in the company'},
-  {s:2013,e:2019,a:6,b:22,l:'22 reps',d:'Inherited 6 reps in Southern California; built to 22 nationwide, direct reps across the country plus independents, through four area managers'},
+  {s:2013,e:2019,net:true,l:'national team',d:'Built a Southern California team into a national one: direct reps across the country plus independents, through four area managers'},
   {s:2019,e:2026,a:4,b:34,l:'34 people',d:'Sales from 4 to 23 reps; a 34-person team at peak across sales, customer service and the laboratory bench'},
   {s:2026,e:2027,a:1,b:1,l:'founding hire',d:'First commercial hire, twice over; writing the playbook the next hire runs'}
  ]
@@ -787,7 +787,7 @@ table('road-table',['Role','Years','Added to the bag','Territory','Team'],ROAD.r
 })();
 
 /* multiples */
-(function(){const data=[{l:'Olympus Biotech territory, monthly',a:'$12K',b:'$100K',m:100/12},{l:'SOS sales headcount',a:'6 reps',b:'22 reps',m:22/6},{l:'SOS revenue',a:'$2M',b:'$4M',m:2},{l:'Statewide LTC facilities, ATCG',a:'47',b:'80+',m:80/47}];
+(function(){const data=[{l:'Olympus Biotech territory, monthly',a:'$12K',b:'$100K',m:100/12},{l:'SOS revenue',a:'$2M',b:'$4M',m:2},{l:'Statewide LTC facilities, ATCG',a:'47',b:'80+',m:80/47}];
 const svg=document.getElementById('mult');const W=520,rowH=46,top=20,left=10,H=top+rowH*data.length+30;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);const max=9,x=v=>left+(W-left-70)*v/max;
 [1,3,5,7,9].forEach(v=>{svg.appendChild(el('line',{x1:x(v),x2:x(v),y1:top-6,y2:H-24,class:'grid'}));svg.appendChild(el('text',{x:x(v),y:H-8,'text-anchor':'middle','font-size':'11'},v+'×'));});
 data.forEach((d,i)=>{const y=top+rowH*i;const g=el('g');g.appendChild(el('text',{x:left,y:y+11,'font-size':'11',class:'strong'},d.l));g.appendChild(el('rect',{x:x(0),y:y+17,width:x(d.m)-x(0),height:14,rx:3,fill:C.green}));g.appendChild(el('text',{x:x(d.m)+8,y:y+28,'font-size':'12',class:'strong'},d.m.toFixed(1)+'×'));g.appendChild(el('rect',{x:left,y,width:W-left,height:rowH,class:'hit'}));bindTip(g,`<b>${d.l}</b>${d.a} → ${d.b}`);svg.appendChild(g);});

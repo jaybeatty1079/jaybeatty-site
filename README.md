@@ -36,6 +36,7 @@ What went into it:
 - **ATCG collateral.** `site/atcg-collateral.html` shows the physician and patient brochures Jay wrote and art-directed for ATCG's field team, panel by panel with the full text, and the malignant hyperthermia anesthesia panel he packaged. The lab's mark (a globe with a helix) is Jay's design.
 - **Accessibility and phones.** A skip link, a tab order that reaches the nav before the charts, 44 px targets on touch widths, and at 600 px and below every chart gives way to its table twin.
 - **A Netlify contact form** with an inline thanks and a plain-POST fallback.
+- **The December shell (2026-12-04).** `site/shell.css`, loaded last on every page, sets one type family (Archivo: condensed headings, normal-width reading), sentence-case labels and real black. The home hero is Jay's name as the headline: its letters drift in the cell, pair up, dock and flare, then a small robot climbs out of the window in "robots", walks the line under the tagline, shoots the name apart and climbs back in, on a loop that waits while the hero is off screen. Reduced motion gets the plain name. The home page no longer carries the figures row, and the 6-to-22 reps stat is gone site-wide.
 
 ## The TEAM calculator (`team-calculator/`)
 

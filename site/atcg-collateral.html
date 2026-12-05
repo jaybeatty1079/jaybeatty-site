@@ -331,6 +331,7 @@ dialog.viewer::backdrop{background:rgba(6,5,10,.9);overflow:hidden;overscroll-be
 .vbar .grp{display:flex;gap:6px}
 .vstage{height:calc(100dvh - 58px);overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;display:block;text-align:center;overscroll-behavior:contain}
 .vstage img{display:block;margin:0 auto;width:min(100%,760px);height:auto;cursor:zoom-in}
+dialog.viewer[open]{display:flex;flex-direction:column}.vbar .lab{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35}.vstage{height:auto;flex:1;min-height:0}
 .vstage.z img{width:auto;max-width:none;cursor:zoom-out}
 @media(max-width:700px){.vstage.z img{width:230%}}
 
@@ -489,7 +490,7 @@ header.open .menu-tg .l3{transform:translateY(-5px) rotate(-45deg)}
 .herowrap .hero h1,.herowrap .hero .lede,.herowrap .hero .proof{text-shadow:0 1px 18px var(--bg),0 0 2px var(--bg)}
 @media(max-width:900px){.herowrap::after{background:linear-gradient(180deg,color-mix(in oklab,var(--bg) 42%,transparent) 0%,color-mix(in oklab,var(--bg) 30%,transparent) 55%,color-mix(in oklab,var(--bg) 60%,transparent) 82%,var(--bg) 100%)}}
 @media(prefers-reduced-motion:reduce){.herowrap .hero h1 .w{animation:none}}
-</style></head>
+</style><link rel="stylesheet" href="shell.css"></head>
 <body>
 <header><div class="wrap"><nav>
   <a class="brand" href="./">Jay <b>Beatty</b></a>

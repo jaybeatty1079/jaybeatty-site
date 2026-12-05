@@ -854,7 +854,7 @@ if (typeof window !== 'undefined') window.TEAM = { BASE, TRACKS, targetOf, compu
   $('prevBtn').addEventListener('click', () => step(-1)); $('nextBtn').addEventListener('click', () => step(1));
   let touchX = null; frameEl.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
   frameEl.addEventListener('touchend', (e) => { if (touchX == null) return; const dx = e.changedTouches[0].clientX - touchX; if (Math.abs(dx) > 60 && view.stage) step(dx < 0 ? 1 : -1); touchX = null; }, { passive: true });
-  addEventListener('resize', () => show(view.stage, view.idx));
+  let rsz; addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => show(view.stage, view.idx), 150); });
 
   /* ---------- naming of parts ---------- */
   const halo = E('rect', { rx: 10, fill: 'rgba(131,102,234,.10)', stroke: C.purS, 'stroke-width': 2.5, 'stroke-dasharray': '10 7', visibility: 'hidden', 'pointer-events': 'none', class: 'halo' }, L.halo);
@@ -901,7 +901,13 @@ if (typeof window !== 'undefined') window.TEAM = { BASE, TRACKS, targetOf, compu
   }
   window.__frame = frame;
   let last = performance.now(), acc = 0, shown = 0;
+  /* the loop sleeps while the machine is off screen or the tab is hidden, and wakes where it left off */
+  let onScreen = true, asleep = false;
+  function wake() { if (asleep && onScreen && !document.hidden) { asleep = false; last = performance.now(); requestAnimationFrame(loop); } }
+  if ('IntersectionObserver' in window) new IntersectionObserver((en) => { onScreen = en[0].isIntersecting; wake(); }).observe(frameEl);
+  document.addEventListener('visibilitychange', wake);
   function loop(now) {
+    if (!onScreen || document.hidden) { asleep = true; return; }
     const dt = Math.min(.05, (now - last) / 1000); last = now; frame(dt);
     acc += dt; if (acc > .25) { acc = 0; if (hov) { infoText.innerHTML = hov.text(); if (tip && !tip.hidden) tip.querySelector('p').innerHTML = hov.text(); } }
     requestAnimationFrame(loop);
